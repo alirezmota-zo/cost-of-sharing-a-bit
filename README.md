@@ -1,6 +1,6 @@
 # The cost of sharing a bit: mean width, the Held–Karp bound and spanning trees
 
-Ali Reza Motavalli, independent researcher, Melbourne, Australia. 20 December 2026.
+Ali Reza Motavalli, independent researcher. 20 December 2026.
 
 ## Files
 
