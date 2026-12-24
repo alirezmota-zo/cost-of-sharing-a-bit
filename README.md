@@ -1,31 +1,32 @@
 # The cost of sharing a bit: mean width, the Held–Karp bound and spanning trees
 
-Ali Reza Motavalli, independent researcher. 20 December 2026.
+Ali Reza Motavalli · Independent researcher · [ORCID 0009-0002-7640-125X](https://orcid.org/0009-0002-7640-125X)
 
-## Files
+**Current manuscript: read the 24 December 2026 [correction and probability-sensitive extension](Sharing-Revision.pdf) before the original paper.** The original 20 December manuscript and its supplement are retained byte-for-byte as archival evidence, not silently replaced.
 
-| File | Contents |
-| --- | --- |
-| `cost_of_sharing_a_bit.pdf` | The paper (49 pages) |
-| `cost_of_sharing_a_bit_supplementary.pdf` | Supplementary material (81 pages): README, all scripts, output logs and certificate files of the submission archive |
+## Important correction
 
-## Summary
+The universal fractional-partition hypothesis FP in the original is false. Nilsson's prior Bell-network counterexample invalidates the conclusions about quantum optimality resting on FP; Section 1 of the extension identifies the statements superseded. The original classical secret-key results are not thereby invalidated. The extension transfers the prior counterexample to show that deterministic quantum sharing with relays can cost strictly less than a Steiner tree in a genuine finite metric. This does **not** disprove Euclidean Steiner equality for three recipients or four coplanar recipients.
 
-Euclidean tensor geometry prices one bit shared among a finite set S of sites at the mean width W(S) of their convex hull. The paper determines what the bit costs when it is assembled from two-site wires, each charged its capacity times its length.
+## New results
 
-- **Postselected cost (SLOCC):** exactly half the Held–Karp bound, Net(S) = HK(S)/2, in every metric space; relays never help. In Euclidean space W(S) ≤ Net(S), with equality exactly for planar sets with no site in the interior of the hull.
-- **Deterministic cost (LOCC), no relays:** the minimum spanning tree, given the tree-packing converse of three recent preprints.
-- **With relays:** the deterministic cost lies between a Steiner partition bound and the Steiner tree. The partition bound falls below the tree at corners of up to 130.50° (proved in exact arithmetic) and equals it from 141.06°.
-- **Key agreement:** the Steiner tree is the cheapest network per bit of secret key for three sites in any dimension and for four sites in the plane (Theorem 5.21). This boundary is sharp, also for LOCC and without hypothesis: for four sites in space (including the regular tetrahedron) and for the regular pentagon, a network with relays yields two shared bits per copy at a cost per bit below the Steiner tree.
+The extension proves the optimal asymptotic success exponent for a fixed weighted cycle with all sites recipients: for capacities $c_i$ and output rate $R$, it is $[∑_i(R-c_i)_+-R]_+$ if $R$ does not exceed the sum of the two smallest capacities, and infinity otherwise. The effective rate $(R-γ)_+$ also gives the probability-fidelity exponent for conditional squared fidelity decaying at rate $γ$. The asymptotic exponent agrees for LOCC and separable instruments, without claiming one-shot probability equality. The result yields exact no-relay attempt prices for metric triples and metrics admitting shortest-edge Hamiltonian cycles. Expected eventual delivery cost is distinguished from conditional attempt cost.
 
-## Status
+## Files and verification
 
-Results are graded in Section 1.3 of the paper. Grade A results are proved in the paper from refereed results; Grade B results depend on unrefereed preprints (the tree-packing converse for LOCC) or on the OpenAI manuscript that introduces the mean-width price. The paper has not been peer reviewed.
+- [Current correction and extension (9 pages)](Sharing-Revision.pdf) and [LaTeX source](Sharing-Revision.tex).
+- [Reproducibility archive](Sharing-Correction-and-Checks.zip), including 13 independently compiled and native-replayed Lean modules, scope, exact sources and logs.
+- [Original manuscript (49 pages)](cost_of_sharing_a_bit.pdf) and [original supplement (81 pages)](cost_of_sharing_a_bit_supplementary.pdf), retained unchanged.
+- [SHA-256 manifest](SHA256SUMS).
 
-## Use of AI tools
+The revised proof uses existing external quantum inequalities and monomial asymptotic subrank theorems, and written quantum implementation, asymptotic scheduling and finite metric reduction. Section 6 explicitly distinguishes these from the checked Lean results. The final corresponding source of the original manuscript has not been recovered; we do not claim the older shorter source is its exact source. The earlier manuscript has not been wholly re-audited.
 
-The paper was prepared with the assistance of Claude (Anthropic) and Gemini (Google), which were used to derive and check the results, to write the code and to draft the text; the proof of Theorem 5.21 was developed with Gemini. The author takes responsibility for the content.
+The former Zenodo deposit was voluntarily withdrawn; GitHub is the current distribution source. This work is an unrefereed preprint.
+
+## Author contribution and AI assistance
+
+The author contributed to problem selection, critical interrogation of intermediate arguments and direction of solution strategies. The original manuscript acknowledges Claude (Anthropic) and Gemini (Google). OpenAI ChatGPT assisted the extension with mathematical development, formalization, computation and drafting; Google Gemini assisted mathematical critique and refinement of the research direction.
 
 ## Licence
 
-The paper and supplementary material are released under the Creative Commons Attribution 4.0 International licence (CC BY 4.0).
+Copyright 2026 Ali Reza Motavalli. Original papers and new correction, source and companion verification material are licensed CC BY 4.0; external dependencies retain their own licenses.

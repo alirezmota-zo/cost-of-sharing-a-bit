@@ -1,0 +1,248 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=26mm]{geometry}
+\usepackage{lmodern}
+\renewcommand{\encodingdefault}{TU}
+\DeclareMathSizes{10}{10}{8}{6}
+\DeclareMathSizes{12}{10}{8}{6}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue,pdftitle={The cost of sharing a bit: correction and probability-sensitive extension},pdfauthor={Ali Reza Motavalli}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\GHZ}{\mathrm{GHZ}}
+\newcommand{\Net}{\mathrm{Net}}
+\newcommand{\MST}{\mathrm{MST}}
+\newcommand{\ST}{\mathrm{ST}}
+\newcommand{\LOCC}{\mathrm{LOCC}}
+\newcommand{\SEP}{\mathrm{SEP}}
+\newcommand{\pos}[1]{\left[#1\right]_+}
+\title{The cost of sharing a bit:\\ mean width, the Held--Karp bound and spanning trees\\[5pt]\large Correction and probability-sensitive extension}
+\author{Ali Reza Motavalli}
+\date{24 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+This additive revision corrects the status of the fractional-partition hypothesis in the 20 December 2026 manuscript and proves a probability-sensitive interpolation between deterministic and postselected sharing. For a weighted cycle with all sites recipients, fixed link capacities $c_i$, and exact output rate $R$, the optimal asymptotic success exponent of a heralded attempt (negative logarithm of success probability) is
+$\max\{0,\sum_i(R-c_i)_+-R\}$ when $R$ does not exceed the sum of the two smallest capacities, and infinity otherwise. The same formula at the effective rate $(R-\gamma)_+$ also gives the optimal success exponent when conditional squared fidelity may decay at exponent $\gamma$. The exponent is the same for local operations with classical communication and for separable instruments, without asserting equality of their one-shot probabilities. The converse aggregates an existing branchwise entanglement inequality before conditioning, and achievability combines spanning paths with equal-amplitude monomial cycle restrictions. The result gives exact attempt prices for metric triples without relays and for metrics admitting a shortest-edge Hamiltonian cycle. A prior six-node quantum-network counterexample invalidates the original paper's general fractional-partition hypothesis; its extension to a finite shortest-path metric also disproves unrestricted metric Steiner equality. Euclidean Steiner equality for three recipients and four coplanar recipients is not settled by that counterexample. The original mathematical results and supplement remain available in their exact earlier form, subject to the corrections stated here.
+\end{abstract}
+\noindent\textbf{Reading this revision.} This correction supersedes the earlier statements identified in Section~\ref{sec:status} below, concerning the 49-page manuscript dated 20 December 2026. The original manuscript and 81-page supplement remain unchanged archival evidence; the final corresponding typesetting source has not been recovered. This is not a replacement of the earlier manuscript by an incomplete source reconstruction.
+
+\section{A precise correction to the 20 December manuscript}\label{sec:status}
+The original Hypothesis FP asserts $R_{\rm det}(V,c)\le\kappa(V,c)$ for every Bell-pair network with relays, where $\kappa$ is the secret-key capacity of the associated measured independent-link network. This universal inequality is false. Nilsson~\cite{nilssonbell}, first posted 13 December 2026, supplies a network of three recipients and three helpers, with three helper--helper Bell pairs and six outer links each carrying two Bell pairs. The coherent protocol produces four exact GHZ bits whereas the classical private-key capacity is $15/4$. This is prior work, not a new counterexample here.
+
+All conclusions resting on FP are accordingly withdrawn as assertions of quantum optimality. Specifically, the corresponding discussion in the original abstract and Sections 1.2--1.3, the FP discussion in Section 5, Corollary 5.10(c), the LOCC clauses of Proposition 5.18 and Theorem 5.21, the FP consequences following that theorem and Section 5.4, and Question 8.1 must be read in light of this correction. Question 8.1's universal inequality is answered negatively, not left open. This does not invalidate the classical secret-key calculations: Theorems 5.9 and 5.21 and Proposition 5.18 retain their classical cost statements, as do the original independent partition converse TP, postselected cost results, and explicit coding examples (Theorem 5.23 and Proposition 5.24). This extension does not re-audit every claim of the earlier manuscript.
+
+\begin{proposition}[Transfer to a genuine finite metric]
+A deterministic quantum sharing price with relays can be strictly smaller than the Steiner minimum in a finite metric space.
+\end{proposition}
+\begin{proof}
+Apply the prior network above, writing $c_e$ for its integer Bell inventories. Fractional recipient-spanning tree packing has value at most $15/4$: a rational tree packing achieves the corresponding private-key rate by independent tree protocols, and rational approximation extends this to real packings. Its finite LP dual assigns nonnegative lengths $\ell_e$ with $\sum_{e\in T}\ell_e\ge1$ for every recipient-spanning original tree $T$, and attains $\sum_e c_e\ell_e\le15/4$. Add a positive $\varepsilon$ to each original edge length, with $\varepsilon\sum_e c_e<1/4$, and complete the same six vertices by shortest-path distance $d$. This is a genuine metric. Every metric Steiner tree expands into original paths whose union contains an original recipient-spanning tree, so its cost is at least one. The prior four-GHZ protocol, buying each original inventory at its completed metric edge price, costs at most $\sum_e c_e(\ell_e+\varepsilon)<4$. Its exact deterministic cost per shared bit is therefore strictly below the metric Steiner minimum.
+\end{proof}
+The relay set is restricted to vertices of this finite metric space. Allowing additional ambient relay sites could change the Steiner minimum; the proposition makes no claim for such extensions. This transfer makes no assertion of Euclidean embeddability. In particular the Euclidean quantum Steiner question remains separate from its classical solution.
+
+\section{Attempt cost and the strengthened converse}
+An inventory of normalized Bell pairs of rank $D$ on an edge has capacity $\log_2D$ and costs that capacity times the edge length. A finite instrument announces success or failure; on success it returns $k$ exact GHZ qubits, or a conditional state of squared overlap fidelity $f$. The entire inventory is charged per attempt, even on failure. There is no free shared entanglement or uncharged extra wire. Classical communication and local ancillas are free. Logs are base two. A positive-probability exact success is weaker than deterministic production, but stronger than specifying only an unconditional fidelity.
+
+For a partition $\pi$ of the physical nodes into $q\ge2$ blocks each containing a recipient, write $P_\pi$ for the product of the ranks of crossing wires and $C_\pi=\log_2P_\pi$. Grouping sites in each block only enlarges operations. In each block compress the repeated recipient GHZ registers by a local isometry on the diagonal label subspace, completed to a channel on the complement. This preserves the target and cannot decrease its squared overlap. Internal links can be prepared locally.
+
+\begin{theorem}[Success-subset converse]\label{th:conv}
+A separable instrument (and hence LOCC) with aggregate heralded success probability $p>0$ and conditional squared overlap $f$ obeys
+\[
+ p f^{q-1}\le 2^{C_\pi-(q-1)k}.
+\]
+In particular exact success requires
+\[
+ C_\pi\ge(q-1)k+\log_2p.
+\]
+Every bipartition separating recipients also requires crossing capacity at least $k$ for positive-probability exact success.
+\end{theorem}
+\begin{proof}
+Refine the separable instrument into product Kraus operators indexed by $z$, absorbing grouped internal links and pure local ancillas into the maps and resolving discarded local ancillas into basis outcomes. In this way each refined branch of the pure grouped graph input is pure, while the aggregate success subset is unchanged. For the grouped graph input let $p_z$ be the branch probability, $f_z$ its unnormalized squared target overlap, and $r_z$ the branch probability on the maximally mixed product input. The branch estimate of Shekhar--Elkouss~\cite[Lemma 8.1, equations (115)--(121); Theorem 8.2]{shekharelkouss}, with target dimension $d=2^k$, reads
+\[
+ d^{q-1}f_z^{q-1}\le P_\pi r_z p_z^{q-2}.
+\]
+Here $\sum_zr_z=1$. The grouped graph input has maximal product squared overlap $1/P_\pi$, and total input dimension $P_\pi^2$, giving the factor in this specialization. For a success subset $A$, put $u_z=f_z/p_z$ when $p_z>0$, and zero otherwise. Cancel the branch power on positive records, sum, and use convexity of $u^{q-1}$ with weights $p_z/p$, where $p=\sum_{z\in A}p_z$. The result is
+\[
+ d^{q-1}p\left(\frac{\sum_{z\in A}p_zu_z}{p}\right)^{q-1}
+ \le d^{q-1}\sum_{z\in A}p_zu_z^{q-1}
+ \le P_\pi\sum_{z\in A}r_z\le P_\pi.
+\]
+The quantity in brackets is the conditional squared overlap. The exact-success rank statement follows independently from Schmidt rank across the chosen cut: a nonzero product Kraus branch cannot increase rank. \end{proof}
+
+Conditional success therefore incurs one $\log_2p$ penalty in the partition rather than $(q-1)\log_2p$. Merely completing the instrument with arbitrary failure outputs and applying an unconditional fidelity estimate gives the weaker $pf\le 2^{C_\pi/(q-1)-k}$. If $f>0$, the logarithmic form of the new bound is $C_\pi\ge(q-1)(k+\log_2 f)+\log_2p$.
+
+\section{The weighted cycle law}
+Let $n\ge3$ sites be the vertices of a cycle, all recipients. Edge $i$ has $c_i\ge0$ Bell bits per input inventory copy. On $N$ copies allow at most $\lfloor Nc_i\rfloor$ qubit Bell pairs on each edge. The output is exact $k_N$ GHZ bits with success probability $p_N>0$. At rate $R\ge0$, define $E_C(R)$ as the infimum of $\limsup_N(-\log_2p_N)/N$ over such sequences with $k_N/N\to R$ (equivalently require $\liminf k_N/N\ge R$, with excess outputs discarded), and set it to infinity if no sequence exists. Write $c_{(1)}\le c_{(2)}$ for the smallest two capacities.
+
+\begin{theorem}[Exact cycle exponent]\label{th:cycle}
+For either LOCC or SEP,
+\[
+ E_C(R)=
+ \begin{cases}
+ \displaystyle\max\!\left\{0,\sum_{i=1}^n\pos{R-c_i}-R\right\},
+          &0\le R\le c_{(1)}+c_{(2)},\\[4pt]
+ +\infty,&R>c_{(1)}+c_{(2)} .
+ \end{cases}
+\]
+The infimum is attained asymptotically, including boundary rates approached with $o(N)$ slack. In particular the asymptotic exponents coincide for LOCC and SEP; their finite-block success probabilities need not coincide.
+\end{theorem}
+\begin{proof}[Converse]
+Deleting any two distinct edges gives two contiguous blocks, so exact-success rank bounds $R$ by the sum of any such pair. For $R>0$, let $D=\{i:c_i<R\}$ and $q=|D|$. If $q\le1$, the positive part in the formula is zero. Otherwise deleting the deficient edges gives exactly $q$ nonempty contiguous blocks and crossing set $D$. Theorem~\ref{th:conv} gives
+\[
+ -\log_2p_N\ge(q-1)k_N-\sum_{i\in D}\lfloor Nc_i\rfloor.
+\]
+Divide by $N$ and take limits. The bound is the positive part in the theorem since $(q-1)R-\sum_Dc_i=\sum_i\pos{R-c_i}-R$. It also dominates every other partition lower bound. Indeed, for any partition into $b\ge2$ nonempty blocks let $A$ be its crossing cycle edges. Each block has at least one outgoing edge along the oriented cycle, so $|A|\ge b$, even for noncontiguous blocks. Thus
+\[
+ (b-1)R-\sum_{i\in A}c_i
+ \le\sum_{i\in A}(R-c_i)-R\le\sum_i\pos{R-c_i}-R.
+\]
+The deficient-edge partition is therefore optimal whenever the lower bound is positive.
+\end{proof}
+\subsection{The omission polytope}
+An omission vector specifies the savings per output bit relative to one Bell bit on every cycle edge. Define $x_i=\pos{R-c_i}/R$ for $R>0$. Then $0\le x_i\le1$ and $x_i+x_j\le1$ for $i\ne j$ (by the pair-capacity bound), and put $X=\sum_i x_i$.
+
+If $X\le1$, increase omissions to $y\ge x$ with sum one, by adding $1-X$ to any coordinate; then $y$ is a mixture of unit vectors $e_i$. If $X\ge1$, the following exact decomposition holds:
+\[
+ x\in\operatorname{conv}\left(\{e_i\}_i\cup
+ \left\{\tfrac12\mathbf1_Q:|Q|\ge2\right\}\right).
+\]
+Indeed, when $\max_i x_i\le1/2$, the vector $u=2x$ is in $[0,1]^n$ with coordinate sum at least two. A constructive decomposition with at most $n+1$ atoms uses folded intervals. On the real line, put consecutive half-open intervals $I_i=[s_{i-1},s_i)$, $s_j=\sum_{i\le j}u_i$, starting at $s_0=0$. Fold them modulo one onto the unit circle. Since $u_i\le1$, each interval covers a circle point at most once (except irrelevant endpoints); almost every point is covered by at least $\lfloor s_n\rfloor\ge2$ distinct intervals. The indicator vector of covering intervals is constant between consecutive distinct folded endpoints. The at most $n+1$ arc lengths form mixture weights, and the weighted indicator at coordinate $i$ is exactly its covered length $u_i$. This gives the desired binary mixture. An independent convex-geometric proof perturbs two fractional coordinates oppositely until one hits zero or one, preserving the sum; if just one coordinate is fractional there are already at least two ones and both roundings work. Induction terminates. If $1/2<x_j<1$, set $a=2x_j-1$ and write $x=ae_j+(1-a)x'$. Then $x'_j=1/2$, all other coordinates $x'_i=x_i/[2(1-x_j)]\le1/2$ by pair constraints, and $\sum_i x'_i\ge1$. If $x_j=1$, all other coordinates vanish. This completes the finite decomposition using at most $n+2$ atoms (and replacing size-two atoms by two unit atoms still uses only $O(n)$ atoms). A half-indicator of size two is itself the average of two path atoms.
+
+\subsection{Physical implementation of each atom}
+The unit atom $e_i$ uses the ordinary deterministic spanning path omitting edge $i$, of unit capacity on each other edge. Its exponent per output bit is zero.
+
+For an atom $\tfrac12\mathbf1_Q$ with $q=|Q|\ge3$, purchase $M$ Bell qubits on every edge in $Q$ and $2M$ on every other edge. Removing $Q$ produces $q$ contiguous path blocks, possibly singletons. Each boundary edge carries an $M$-bit computational label coherently. Within its block extend the boundary label to all physical nodes using one Bell pair per bit on each internal edge. For a single bit, if $A$ holds the unknown coherent label $\sum_x|x\rangle_A|\eta_x\rangle$, and $A'B$ is a Bell pair, apply CNOT $A\to A'$, measure $A'$ in the computational basis with outcome $a$, communicate $a$, and apply $X^a$ at $B$. The unnormalized corrected branch state is
+\[
+ \frac1{\sqrt2}\sum_{x=0}^1|x\rangle_A|x\rangle_B|\eta_x\rangle .
+\]
+Hence the outcome has probability $1/2$, independent of label, and there is no residual phase. Iterating for each bit and along each path in both directions consumes exactly $2M$ Bell pairs on every internal edge. Every physical node now holds the same ordered pair of boundary labels as every other physical node in its block. This is coherent copying of a specified basis label, not cloning arbitrary states.
+
+At the level of the $q$ logical blocks the state is the uniform graph tensor of a cycle with edge dimension $2^M$. For clarity, the one-copy binary support consists of tuples $((x_{j-1},x_j))_{j=1}^q$ with $x_0=x_q$ and all edge labels $x_j\in\{0,1\}$. An integer tightness witness is
+\[
+ \alpha_j(u,v)=2^{j-1}u-2^j v\quad(j<q),
+ \qquad \alpha_q(u,v)=2^{q-1}u-v.
+\]
+Each map is injective on the four local binary pairs since its two positive weights are distinct; summing on the support telescopes to zero. Independent uniform edge labels give the uniform distribution on each pair, whose marginal entropy equals two bits. These properties are consistent with the graph theorem, but tightness and marginal entropy alone are not sufficient for arbitrary higher-order tensors.
+
+The monomial subrank theorem of Vrana--Christandl~\cite{vranachristandl}, restated by Christandl--Vrana--Zuiddam~\cite[Proposition 1.1.16 and Theorem 1.1.37 in arXiv:1609.07476v1; Theorem 1.44 in print]{cvz}, identifies the monomial subexponent of a graph tensor with its minimum cut size, here two. Thus there exist coordinate selectors with rank $2^{2M-o(M)}$; take a power-of-two subset $2^{K_M}$ with $K_M=2M-o(M)$. By the definition in the cited source, a monomial restriction has at most one nonzero entry in each row and each column of every local map. It is therefore an injection from a retained subset of coordinates onto output coordinates (every output diagonal index occurs). If a cross assignment of retained coordinates had unequal output labels, its unique preimage and nonzero coefficient would contradict the diagonal output; there is no cancellation possible. Thus the retained coordinate sets induce exactly a matching of diagonal entries, and no other support. Since the graph entries are all zero or one, replacing the nonzero selector entries by one preserves that induced matching and makes every surviving diagonal coefficient equal. A representative in each block projects onto its selected coordinates; all passing outcomes define success. Every physical site in a passing block holds the same surviving coordinate and applies the same site-specific, injective coordinate relabeling to the common diagonal $K_M$-bit label, completing it on irrelevant input coordinates and discarding unused ancillary registers. This yields the exact GHZ across all physical sites.
+
+There are $2^{qM}$ orthogonal crossing-edge assignments of equal amplitude and exactly $2^{K_M}$ surviving terms. The filtering probability is exactly
+\[
+ p_M=2^{K_M-qM}.
+\]
+The preceding corrected fanout has unit aggregate probability and contributes no further penalty. Thus the per-output edge uses approach $1/2$ on $Q$ and one elsewhere, and the exponent per output bit approaches $q/2-1$.
+
+\begin{proof}[Completion of achievability in Theorem~\ref{th:cycle}]
+For $X\le1$ use the deterministic unit-atom mixture for $y$. For $X\ge1$ use the finite omission mixture above, treating each size-two atom as two unit atoms. If a unit atom has weight $a$, produce $\lfloor a RN\rfloor$ path GHZ bits; if a cycle atom has weight $a$, use $M=\lfloor a RN/2\rfloor$. Each edge consumes at most $NR(1-x_i)\le Nc_i$, hence (integer usage) at most $\lfloor Nc_i\rfloor$. The total exact output on joint success is $RN-o(N)$ and probabilities multiply across independent factors. The limiting exponent per copy for $X\ge1$ is
+\[
+ R\sum_{\text{atoms }z}a_z\left(\sum_i z_i-1\right)=R(X-1).
+\]
+For $X\le1$ the exponent is zero. Rate zero uses the trivial target; zero capacities and boundary rates require no separate limiting assumption. This is a finite LOCC protocol for each $N$, so the SEP converse is attained also by LOCC in the stated asymptotic sense.
+\end{proof}
+
+\section{Joint success and conditional fidelity exponents}
+For $R,\gamma\ge0$, permit an output state of conditional squared fidelity $f_N>0$ with $k_N/N\to R$ and $\limsup_N(-\log_2 f_N)/N\le\gamma$. The success probability must remain positive. Define $E_C(R,\gamma)$ as the infimum of the success exponent over these sequences, or infinity if none exists.
+\begin{theorem}[Effective rate]\label{th:effective}
+If $r=\max(0,R-\gamma)$, then
+\[
+ E_C(R,\gamma)=E_C(r).
+\]
+Here the right side is the exact-output law of Theorem~\ref{th:cycle}. This holds separately for LOCC and SEP.
+\end{theorem}
+\begin{proof}
+Across a recipient-separating bipartition of crossing capacity $C$, every pure conditioned product-Kraus branch has Schmidt rank at most $2^C$. The squared overlap of a normalized pure state of rank at most $s$ with a normalized maximally entangled target of rank $d$ is at most $\min(1,s/d)$: the maximal overlap is bounded by Cauchy--Schwarz on the at most $s$ Schmidt coefficients. By linearity this bound holds also for the conditional mixed state, including local discards. The grouped GHZ target has Schmidt rank $d=2^k$, with equal coefficients. Thus $f\le2^{C-k}$; every pair cut gives $r\le c_{(1)}+c_{(2)}$ if $r>0$.
+
+Taking logarithms of Theorem~\ref{th:conv} gives
+\[
+ -\log_2p_N\ge(q-1)(k_N+\log_2 f_N)-C_\pi.
+\]
+For $r>0$, use the deficient-edge partition for $r$ in the same way as the exact-output converse, and use $\liminf_N(k_N+\log_2f_N)/N\ge R-\gamma=r$. This gives $E_C(R,\gamma)\ge E_C(r)$; for $r=0$ the lower bound zero is trivial. If $r$ exceeds the pair cut, no admissible sequence exists.
+
+For achievability run the exact rate-$r$ protocol with $k'_N/N\to r$ and its optimal limiting exponent. On success append $k_N-k'_N$ product zero qubits per site, with $k_N=\max(k'_N,\lfloor RN\rfloor)$. Its conditional squared target overlap is exactly $2^{k'_N-k_N}$, because the padded GHZ target has one surviving diagonal label among the $2^{k_N-k'_N}$ suffix labels. Hence the fidelity exponent is $R-r\le\gamma$, and the additional wires and exponent cost are both zero. When $r=0$, the trivial state and local padding suffice. \end{proof}
+
+\section{Metric consequences without relays}
+For a finite metric $S$, define $C_\alpha(S)$ as the infimum of limiting attempt cost per exact output bit with $k_N\to\infty$ and $\limsup(-\log_2p_N)/k_N\le\alpha$. Equivalently take sequences with bounded limiting cost, passing to a subsequence realizing a liminf. Here $\alpha\ge0$. This is not expected expenditure per eventual success. Theorem~\ref{th:conv} and the exact rank constraints give the necessary LP on normalized capacities:
+\[
+ \begin{array}{ll}
+ \min&\sum_{e}d_ec_e\\
+ \text{subject to}&\sum_{e\in\delta(A)}c_e\ge1
+ \quad(\varnothing\ne A\subsetneq S),\\
+ &\sum_{e\in\delta(\pi)}c_e\ge|\pi|-1-\alpha
+ \quad(|\pi|\ge2),\qquad c_e\ge0 .
+ \end{array}
+\]
+No claim of general attainability is made. Compactness applies on bounded cost sublevels since distinct metric sites have positive distance. At $\alpha\ge(n-2)/2$ all partition constraints are redundant by adding the block cuts. Its endpoints are the usual $\MST(S)$ and $\Net(S)$ LP values.
+
+\begin{corollary}[Every metric triple]
+For sorted side lengths $a\le b\le c\le a+b$,
+\[
+ C_\alpha(S)=
+ \begin{cases}
+ (1-\alpha)(a+b)+\alpha c,&0\le\alpha\le1/2,\\
+ (a+b+c)/2,&\alpha\ge1/2 .
+ \end{cases}
+\]
+\end{corollary}
+\begin{proof}
+Set $m=\max(3/2,2-\alpha)$. With capacities $x,y,z$ on the sorted edges, write $s=x+y+z$. The cuts give $s\ge3/2$ and $x,y\le s-1$; the singleton partition gives $s\ge2-\alpha$. Consequently
+\[
+ ax+by+cz=cs-(c-a)x-(c-b)y
+ \ge(a+b-c)s+2c-a-b\ge(a+b-c)m+2c-a-b .
+\]
+This value is attained in the LP by $x=y=m-1$ and $z=2-m$. The weighted cycle theorem at rate one achieves these capacities with exponent at most $\alpha$. Expansion of $m$ gives the formula.
+\end{proof}
+
+\begin{corollary}[Shortest-edge Hamiltonian cycle]
+If $S$ has $n\ge3$ sites and a Hamiltonian cycle whose edges all equal the global shortest distance $\ell>0$, then
+\[
+ C_\alpha(S)=\ell\max(n/2,n-1-\alpha).
+\]
+\end{corollary}
+\begin{proof}
+Add all singleton cut constraints and divide by two; total capacity is at least $n/2$. The singleton partition requires total capacity at least $n-1-\alpha$. Every edge costs at least $\ell$. Equality is achieved by capacities $\max(1/2,(n-1-\alpha)/n)$ on the specified cycle, using Theorem~\ref{th:cycle} at rate one. This includes regular polygons and regular simplices.
+\end{proof}
+
+For the limiting rate definitions, floors and monomial loss may produce finite ratios slightly above $\alpha$; the stated limit remains exact. If a pointwise exponent ceiling is required at $\alpha>0$, choose a slightly smaller exponent and a diagonal sequence; $\alpha=0$ uses deterministic paths. In contrast, when repeating independent identical no-relay attempts until success, expected expenditure per output bit is at least the MST price: repeat the attempt independently $M$ times, and herald success if at least $\lfloor(1-\epsilon)Mp\rfloor$ trials succeed, for fixed $\epsilon\in(0,1)$. Select that many exact $k$-bit outputs and discard any excess; the law of large numbers gives aggregate success probability $P_M\to1$. Apply Theorem~\ref{th:conv} to this batched protocol, whose partition capacity is $MC_\pi$:
+\[
+ MC_\pi\ge(q-1)k\lfloor(1-\epsilon)Mp\rfloor+\log_2P_M .
+\]
+Divide by $M$, use $\log_2P_M/M\to0$, and let $\epsilon\downarrow0$. For all no-relay partitions $C_\pi\ge(q-1)pk$, which is the fractional spanning-tree packing condition and implies the MST cost lower bound $B\ge pk\MST(S)$. This argument uses exact heralded batches, not literally deterministic finite trials. Deterministic MST attains this expected-price endpoint. This explains why a low success probability does not automatically give an operationally cheaper eventual delivery.
+
+\section{Prior work and verification scope}
+The branchwise inequality is from an existing preprint~\cite{shekharelkouss}; only the success-subset aggregation and consequences are developed here. Asymptotic stochastic transformation rates and exponents have a general framework~\cite{jensenvrana}; monomial cycle subrank is established prior work~\cite{vranachristandl,cvz}. The proposed contribution is the closed formula for every fixed weighted cycle, its explicit logical-block resource realization and its exact metric consequences, not the invention of stochastic exponents or the unweighted subrank theorem. Su~\cite{su} recently gives a finite four-cycle resource of two rank-$p$ pairs per edge and three rank-$p$ GHZ outputs, with exact SEP probability $(p^4-1)/(p^5-1)$ and a strict gap from the closure of LOCC. Our result gives the common asymptotic exponent $\log_2p$ per replicated inventory for that rate, not a finite probability equality or a resolution of the one-shot LOCC optimum. Nilsson~\cite{nilssonfidelity} gives the no-relay unconditional fidelity--price law $f\le\min(1,2^{B/\MST(S)-k})$, achieved up to floor rounding by deterministic MST copies and padding. This is not a novel claim here and concerns a different fidelity problem. The general metric counterexample transfers Nilsson's prior graph protocol~\cite{nilssonbell}, with explicit credit. A targeted primary-literature search for weighted-cycle exact probability exponents and these metric attempt prices did not locate an equivalent formula; it is not a proof of historical priority.
+
+The accompanying reproducibility archive records thirteen additive Lean modules, freshly compiled with Lean 4.34.1, Mathlib commit \texttt{d13f23b723b8a846827a245b89c10fc7d3f11612}, strict warnings-as-errors and native kernel replay. The checked declarations depend only on standard axioms (propositional extensionality, classical choice and quotient soundness). Their precise scopes are as follows.
+
+{\small\begin{description}
+\item[\normalfont\texttt{SuccessSubsetBound}] Finite success-subset aggregation, Jensen, exact-success corollary given branch estimate.
+\item[\normalfont\texttt{BinaryCubeTruncation}] Convex hull of truncated cube equals that of binary vectors of weight at least two.
+\item[\normalfont\texttt{CycleOmissionDecomposition}] Actual finite omission mixture and preservation of its exponent.
+\item[\normalfont\texttt{WeightedCycleDeficits}] Normalized deficit pair constraints, exponent identity and deterministic slack.
+\item[\normalfont\texttt{CyclePartitionCount}] At least one outgoing edge per block of any surjective cycle partition; uniform capacity and cost.
+\item[\normalfont\texttt{CycleCutRealization}] Prefix labels give exactly the selected cut edges and selected-cut-many blocks, after choosing a selected final edge.
+\item[\normalfont\texttt{CoherentLabelFanout}] Corrected Bell-label branch finite amplitudes and equal-amplitude selection probability.
+\item[\normalfont\texttt{HeraldedTriangleCost}] Exact triangle LP minimum and attainable capacity vector.
+\item[\normalfont\texttt{ShortestCycleLower}] Singleton cut double counting and shortest-edge cycle price lower bound.
+\item[\normalfont\texttt{CyclePartitionDominance}] Scalar domination of every partition lower bound and effective-rate clipping.
+\item[\normalfont\texttt{CycleTightSupport}] Exact binary weighted-difference injectivity and finite cyclic telescoping.
+\item[\normalfont\texttt{ExactPaddingFidelity}] Exact finite diagonal-amplitude squared overlap $1/s$ for a GHZ prefix with $s$ padded suffix labels.
+\item[\normalfont\texttt{SimplexWaterFilling}] Finite-dimensional water level and $\ell^1$ nonexpansive simplex projection from earlier Lemma 5.19(a).
+\end{description}}
+
+The operator inequality of Shekhar--Elkouss, Schmidt-rank monotonicity, monomial asymptotic rate, physical quantum protocol implementation and asymptotic limit scheduling, folded-interval construction and general Schmidt-number fidelity identification are written or external, not all directly formalized in Lean. The finite metric transfer uses written LP duality and the cited prior network. The earlier manuscript's other geometry and numerical certificates have not been newly kernel-verified here.
+
+\paragraph{Author contributions and AI assistance.}
+The author contributed to problem selection, critical interrogation of intermediate arguments and direction of solution strategies. OpenAI ChatGPT assisted with mathematical development, formalization, computation and drafting; Google Gemini assisted with mathematical critique and refinement of the research direction. This is an unrefereed preprint extension.
+
+\begin{thebibliography}{9}
+\bibitem{shekharelkouss} S. Shekhar and D. Elkouss, \emph{An Entanglement Monotone for GHZ Distillation}, arXiv:\href{https://arxiv.org/abs/2611.37558}{2611.37558v1}, 2026.
+\bibitem{vranachristandl} P. Vrana and M. Christandl, \emph{Entanglement distillation from Greenberger--Horne--Zeilinger shares}, Comm. Math. Phys. 352 (2017), 621--627, arXiv:\href{https://arxiv.org/abs/1603.03964}{1603.03964}.
+\bibitem{cvz} M. Christandl, P. Vrana and J. Zuiddam, \emph{Asymptotic tensor rank of graph tensors: beyond matrix multiplication}, Comput. Complexity 28 (2019), 57--111, arXiv:\href{https://arxiv.org/abs/1609.07476}{1609.07476}.
+\bibitem{jensenvrana} A. K. Jensen and P. Vrana, \emph{The asymptotic spectrum of LOCC transformations}, IEEE Trans. Inf. Theory 66(1) (2020), 155--166, DOI \href{https://doi.org/10.1109/TIT.2019.2927555}{10.1109/TIT.2019.2927555}, arXiv:\href{https://arxiv.org/abs/1807.05130}{1807.05130}.
+\bibitem{nilssonbell} W. Nilsson, \emph{When Bell pairs beat private bits}, certXiv:2612.00075v3, 2026.
+\bibitem{nilssonfidelity} W. Nilsson, \emph{Tree packings and GHZ fidelity with up to two helpers}, certXiv:2612.00082v2, 2026.
+\bibitem{su} J. Su, \emph{Exact GHZ Distillation on a Bell-Pair Cycle and a Strict Separation from the Closure of LOCC}, hexagon:2612.05473v1, 2026.
+\end{thebibliography}
+\end{document}

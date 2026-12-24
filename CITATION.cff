@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If citing this research, please consult the current correction and probability-sensitive extension."
+title: "The cost of sharing a bit: mean width, the Held–Karp bound and spanning trees"
+authors:
+  - family-names: Motavalli
+    given-names: Ali Reza
+    orcid: "https://orcid.org/0009-0002-7640-125X"
+date-released: 2026-12-24
+license: CC-BY-4.0
+url: "https://github.com/alirezmota-zo/cost-of-sharing-a-bit"
+preferred-citation:
+  type: unpublished
+  title: "The cost of sharing a bit: mean width, the Held–Karp bound and spanning trees — Correction and probability-sensitive extension"
+  authors:
+    - family-names: Motavalli
+      given-names: Ali Reza
+      orcid: "https://orcid.org/0009-0002-7640-125X"
+  year: 2026
+  url: "https://github.com/alirezmota-zo/cost-of-sharing-a-bit/blob/main/Sharing-Revision.pdf"
