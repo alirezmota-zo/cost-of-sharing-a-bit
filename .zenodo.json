@@ -9,7 +9,7 @@
       "orcid": "0009-0002-7640-125X"
     }
   ],
-  "description": "<p>This 26 December 2026 revision updates the 24 December correction. Read Section 1 before using the archived 20 December manuscript. Nilsson’s counterexample refutes the universal fractional-partition hypothesis FP. The dependent quantum optimality claims are withdrawn. The finite-metric transfer restricts relays to six sites and leaves the Euclidean case open.</p><p>The extension treats exact success and conditional squared-fidelity exponents on weighted cycles. For three recipients, these are the flat Bell-link laws of Chuanyang Liu, The Price of Heralding in Three-Party GHZ Distillation, alphaXiv v2, 22 December 2026, Theorem 3 and Sections 6.3–6.4. Yan Ru Pei’s equation (5) gives the equal-link triangle converse. The construction for longer cycles uses paths, coherent label copying and graph subrank. Metric attempt costs and expected delivery costs are distinguished. Section 6 records partial Lean verification and assistance. This is an unrefereed preprint.</p>",
+  "description": "<p>The integrated revision of 26 December 2026 incorporates the planar correction into Section 1 of the 24 December extension. On the unit equilateral triangle, the placement in Proposition 5.7 and Figure 2 of the 20 December paper supports Willy Nilsson’s six-site protocol. Four exact GHZ bits cost 3(1 + √13)/8 per bit, strictly below the Euclidean Steiner length √3. This is an achievable upper bound. The universal fractional-partition hypothesis FP fails. The quantum optimality claims depending on FP remain withdrawn. The reverse inequality follows from Nilsson’s Proposition 5 and deterministic rank reduction. The finite-metric argument in Proposition 1.1 separately restricts relays to six sites.</p><p>The extension treats exact success and conditional squared-fidelity exponents on weighted cycles. For three recipients, these are the flat Bell-link laws of Chuanyang Liu, The Price of Heralding in Three-Party GHZ Distillation, alphaXiv v2, 22 December 2026, Theorem 3 and Sections 6.3–6.4. Yan Ru Pei’s equation (5) gives the equal-link triangle converse. The construction for longer cycles uses paths, coherent label copying and graph subrank. The metric formulas in Section 5 concern networks without relays and distinguish attempt cost from expected delivery cost. Section 6 describes partial Lean verification and assistance. This is an unrefereed preprint.</p>",
   "keywords": [
     "asymptotic spectrum of tensors",
     "GHZ states",
@@ -23,5 +23,5 @@
   ],
   "license": "cc-by-4.0",
   "language": "eng",
-  "version": "2026-12-26"
+  "version": "2026-12-26.2"
 }

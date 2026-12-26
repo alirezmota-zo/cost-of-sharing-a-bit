@@ -20,27 +20,64 @@
 \newcommand{\pos}[1]{\left[#1\right]_+}
 \title{The cost of sharing a bit:\\ mean width, the Held--Karp bound and spanning trees\\[5pt]\large Correction and probability-sensitive extension}
 \author{Ali Reza Motavalli\\[2pt]\normalsize Independent researcher\\[7pt]\normalsize\itshape For Zohre}
-\date{\normalsize 24 December 2026 \quad\textperiodcentered\quad Revised 26 December 2026}
+\date{\normalsize 24 December 2026 \quad\textperiodcentered\quad Integrated revision, 26 December 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
 Consider a cycle of $n\ge3$ recipients with $c_i$ Bell bits per copy on edge $i$. For exact GHZ output at rate $R$, the least asymptotic exponent of the inverse success probability is
-$\big[\sum_i(R-c_i)_+-R\big]_+$ up to the sum of the two smallest capacities, and infinity above that cut. Allowing the conditional squared fidelity to decay at exponent $\gamma$ replaces $R$ by $(R-\gamma)_+$. The formulas hold for both local operations with classical communication and separable instruments. For three sites they recover the flat Bell-link specialization of Liu's rate and fidelity laws~\cite{liu}. Pei~\cite{pei} gives the equal-link triangle converse. We treat cycles of arbitrary length using recipient partitions, spanning paths and coherent operations within path blocks. The formulas give attempt prices for metric triples and for metrics admitting a shortest-edge Hamiltonian cycle. We also correct the relay hypothesis of the 20 December manuscript. Nilsson's six-site example~\cite{nilssonbell} yields a strict gap from the Steiner price in a finite metric. The corresponding Euclidean question remains separate.
+$\big[\sum_i(R-c_i)_+-R\big]_+$ up to the sum of the two smallest capacities, and infinity above that cut. Allowing the conditional squared fidelity to decay at exponent $\gamma$ replaces $R$ by $(R-\gamma)_+$. The formulas hold for both local operations with classical communication and separable instruments. For three sites they recover the flat Bell-link specialization of Liu's rate and fidelity laws~\cite{liu}. Pei~\cite{pei} gives the equal-link triangle converse. We treat cycles of arbitrary length using recipient partitions, spanning paths and coherent operations within path blocks. Without relays, the formulas give attempt prices for metric triples and for metrics admitting a shortest-edge Hamiltonian cycle. With relays, Nilsson's six-site protocol~\cite{nilssonbell} on the placement in Figure~2 of~\cite{orig} delivers four exact GHZ bits on a unit equilateral triangle at cost $3(1+\sqrt{13})/8$ per bit, strictly below its Euclidean Steiner length $\sqrt3$.
 \end{abstract}
-\noindent\textbf{Reading this revision.} Section~\ref{sec:status} supersedes the specified claims in the original 49-page manuscript. Both that paper and its 81-page supplement are preserved unchanged. The final typesetting source of the original paper has not been recovered. This revision of the 24 December correction adds the triangle comparison in Section~\ref{sec:triangle} and clarifies the attribution of the price formulas.
+\noindent\textbf{Reading this revision.} Section~\ref{sec:status} corrects the relay claims of the 20 December manuscript~\cite{orig} and the account of Question~8.1 in the 26 December version of the correction~\cite{rev}. That version gave a single negative answer to three distinct questions and omitted the Euclidean application. Sections 2--5 retain the cycle laws and the three-site comparison in Section~\ref{sec:triangle}. The original 49-page manuscript and its 81-page supplement are preserved unchanged. The final typesetting source of the original manuscript has not been recovered.
 
-\section{A precise correction to the 20 December manuscript}\label{sec:status}
-The original Hypothesis FP asserts $R_{\rm det}(V,c)\le\kappa(V,c)$ for every Bell-pair network with relays, where $\kappa$ is the secret-key capacity of the associated measured independent-link network. This universal inequality is false. Nilsson~\cite[Theorem 19 and (15)]{nilssonbell} gives a network of three recipients and three helpers, with three helper--helper Bell pairs and six outer links each carrying two Bell pairs. The coherent protocol produces four exact GHZ bits whereas the classical private-key capacity is $15/4$. The parameters in his formula are $c=2$ and $t=1$.
+\section{The odd hole and the unit triangle}\label{sec:status}
+In Definitions 2.2 and 2.4 of~\cite{orig}, a link of rank $q_e$ costs $c_e d(e)$, where $c_e=\log_2 q_e$. Let $R_{\rm det}(V,q)$ be the deterministic LOCC rate of GHZ bits on the recipients and $\kappa(V,q)$ the classical key capacity after measuring each independent link in its common basis. The deterministic price $C_{\rm det}(S)$ is the infimum of network cost divided by positive rate, allowing arbitrary finite relay sets.
 
-All conclusions resting on FP are accordingly withdrawn as assertions of quantum optimality. Specifically, the corresponding discussion in the original abstract and Sections 1.2--1.3, the FP discussion in Section 5, Corollary 5.10(c), the LOCC clauses of Proposition 5.18 and Theorem 5.21, the FP consequences following that theorem and Section 5.4, and Question 8.1 must be read in light of this correction. The answer to Question 8.1 is negative. The classical secret-key statements of Theorems 5.9 and 5.21 and Proposition 5.18, the independent partition converse TP, postselected cost results and explicit coding examples (Theorem 5.23 and Proposition 5.24) are unaffected by this correction. It is not a re-examination of every earlier claim. The deterministic no-relay price in Theorem 5.3(c) of the 20 December manuscript follows from the zero-helper case of Nilsson~\cite[Section 5]{nilssonfidelity}.
+Question~8.1 of~\cite[p.~42]{orig} has three parts. The universal upper bound $R_{\rm det}\le\kappa$ (Hypothesis FP) is false. The odd hole in Figure~2 achieves a rate strictly above $15/16$. The reverse inequality $R_{\rm det}\ge\kappa$ holds for every network in this model.
+
+\paragraph{The inventory in Figure~2.}
+Let the three recipients be $s_1,s_2,s_3$. Denote the helper $b_{ij}$ of Proposition~5.7 of~\cite{orig} by $h_k$ when $\{i,j,k\}=\{1,2,3\}$. Thus $s_i$ is joined to $h_j$ exactly when $i\ne j$. Each of the six such links has weight $1/2$. All three pairs of helpers are joined, with weight $1/4$ per link. All other weights are zero.
+
+Multiply the inventory by four to obtain integer numbers of Bell pairs. This is the unmatched incidence graph of Nilsson~\cite[Theorem~19 and (15), p.~29]{nilssonbell}, with $c=2$ and $t=1$. Writing $G_{\rm Bell}$ for the GHZ rate and $C_{\rm bit}$ for the measured key capacity, his formulas give
+\[
+ G_{\rm Bell}=\min(2c,3c/2+t)=4,\qquad
+ C_{\rm bit}=\min(2c,3c/2+3t/4)=15/4.
+\]
+The whole-bit conclusion of that theorem gives four perfect GHZ bits in a single use of the integer inventory. See also the protocol in~\cite[Section~2]{nilssonbell}. The cut isolating a single recipient vertex has capacity four, so the deterministic rate is also at most four. Dividing by four recovers rate $1$ for the normalized example, compared with measured private-key capacity $15/16$. This both refutes FP and answers the specific odd-hole test affirmatively.
+
+\paragraph{The reverse inequality.}
+Nilsson~\cite[Proposition~5, p.~8]{nilssonbell} proves $G_{\rm Bell}\ge C_{\rm bit}$ by coherently implementing linear omniscience. The terminal sites retain a common coherent label after the helpers measure and a terminal correction removes the phase. The helpers are trusted and public discussion is free, as in the model of~\cite{orig}.
+
+For the ranks $q_e$ of Definitions~2.2 and~2.4 of~\cite{orig}, write $c_e=\log_2 q_e$. A block of $m$ copies on each edge converts deterministically to $b_e=\lfloor mc_e\rfloor$ Bell pairs. The uniform vector of squared Schmidt coefficients of rank $q_e^m$ is majorized by the target vector padded with zeros~\cite{nielsen}. For each $\varepsilon\in(0,1)$ and all sufficiently large $m$, the vector $b$ satisfies $b\ge m(1-\varepsilon)c$ coordinatewise, since the edge set is finite and zero coordinates impose no restriction.
+
+For a pure target, convergence in trace norm is equivalent to fidelity tending to one. For fixed $m$, run the asymptotic protocol jointly on the inventories from all whole blocks and discard any incomplete block. This gives
+\[
+ R_{\rm det}(V,q)\ \ge\ \frac{G_{\rm Bell}(b)}m\ \ge\
+ \frac{C_{\rm bit}(b)}m\ \ge\ (1-\varepsilon)\kappa(V,q).
+\]
+The last inequality uses coordinatewise monotonicity and positive homogeneity of the measured capacity, as in equation~(4) and the dual formula following Lemma~5.8 of~\cite{orig}. Let $\varepsilon$ tend to zero.
+
+\paragraph{Cost for the unit equilateral triangle.}
+Let $F$ be the centre of the triangle, $u_i$ the unit vector from $F$ to $s_i$, and $s_i=F+u_i/\sqrt3$. Put $h_i=F-\rho u_i$, where $r=\sqrt3\,\rho$ lies in $(0,1)$. This agrees with $b_{jk}=F+\rho(u_j+u_k)$ since $\sum_i u_i=0$. For $i\ne j$, the identity $u_i\cdot u_j=-1/2$ gives
+\[
+ |s_i-h_j|^2=(1-r+r^2)/3,\qquad |h_i-h_j|=r.
+\]
+Purchase the integer inventory just described at these Euclidean distances. Its twelve outer and three inner Bell pairs deliver four GHZ bits. Dividing cost by four gives the expression computed in Proposition~5.7 of~\cite{orig}, now as an achievable deterministic cost per bit. With $r=(1-3/\sqrt{13})/2$ we obtain
+\[
+ C_{\rm det}(S)\le\sqrt3\sqrt{1-r+r^2}+\tfrac34r
+ =\tfrac38(1+\sqrt{13})<\sqrt3=\ST(S).
+\]
+Indeed $1-r+r^2=12/13$ and the strict comparison reduces to $3\sqrt{13}<11$. The Steiner length is attained by the three segments meeting at $F$. In any tree connecting the three terminals, the paths from their median vertex $x$ to the terminals are edge-disjoint, with one path possibly trivial. Their union has length at least $\sum_i|s_i-x|\ge\sum_i u_i\cdot(s_i-x)=\sqrt3$. Additional allowed relays cannot invalidate the achievable upper bound. This calculation does not determine the optimum.
+
+\paragraph{Scope of the correction.}
+All claims of quantum optimality based on FP remain withdrawn. This applies to the discussion in the original abstract and Sections 1.2--1.3, the FP discussion in Section~5, Corollary~5.10(c), the LOCC clauses of Proposition~5.18 and Theorem~5.21, and the FP consequences in Section~5.4. The calculation above supersedes the interpretation following Figure~2 and the assessment of FP in the supplement on page~3. The classical key statements in Theorems 5.9 and 5.21 and Proposition~5.18, the independent partition converse TP, the postselected costs and the coding examples in Theorem~5.23 and Proposition~5.24 are unaffected by this argument. This is a targeted correction. The deterministic no-relay price in Theorem~5.3(c) follows from the zero-helper case of Nilsson~\cite[Section~5]{nilssonfidelity}.
 
 \begin{proposition}[Transfer to a genuine finite metric]
 A deterministic quantum sharing price with relays can be strictly smaller than the Steiner minimum in a finite metric space.
 \end{proposition}
 \begin{proof}
-Apply the prior network above, writing $c_e$ for its integer Bell inventories. Fractional recipient-spanning tree packing has value at most $15/4$. Indeed a rational tree packing achieves the corresponding private-key rate by independent tree protocols, and rational approximation extends this to real packings. Its finite LP dual assigns nonnegative lengths $\ell_e$ with $\sum_{e\in T}\ell_e\ge1$ for every recipient-spanning original tree $T$, and attains $\sum_e c_e\ell_e\le15/4$. Add a positive $\varepsilon$ to each original edge length, with $\varepsilon\sum_e c_e=15\varepsilon<1/4$, and complete the same six vertices by shortest-path distance $d$. This is a genuine metric. Every metric Steiner tree expands into original paths whose union contains an original recipient-spanning tree, so its cost is at least one. The prior four-GHZ protocol, buying each original inventory at its completed metric edge price, costs at most $\sum_e c_e(\ell_e+\varepsilon)<4$. Its exact deterministic cost per shared bit is therefore strictly below the metric Steiner minimum.
+Use the same six-site network, writing $c_e$ for its integer Bell inventories. Fractional recipient-spanning tree packing has value at most $15/4$. Indeed a rational tree packing achieves the corresponding private-key rate by independent tree protocols, and rational approximation extends this to real packings. Its finite LP dual assigns nonnegative lengths $\ell_e$ with $\sum_{e\in T}\ell_e\ge1$ for every recipient-spanning original tree $T$, and attains $\sum_e c_e\ell_e\le15/4$. Add a positive $\varepsilon$ to each original edge length, with $\varepsilon\sum_e c_e=15\varepsilon<1/4$, and complete the same six vertices by shortest-path distance $d$. This is a genuine metric. Every metric Steiner tree expands into original paths whose union contains an original recipient-spanning tree, so its cost is at least one. Nilsson's four-GHZ protocol, buying each original inventory at its completed metric edge price, costs at most $\sum_e c_e(\ell_e+\varepsilon)<4$. Its exact deterministic cost per shared bit is therefore strictly below the metric Steiner minimum.
 \end{proof}
-The relay set is restricted to vertices of this finite metric space. Allowing additional ambient relay sites could change the Steiner minimum. The proposition applies only to the specified sites. This transfer makes no assertion of Euclidean embeddability. In particular the Euclidean quantum Steiner question remains separate from its classical solution.
+This shortest-path construction restricts relays to the six specified vertices. The unit-triangle argument above uses the Euclidean placement directly and allows arbitrary additional relay sites in the price comparison.
 
 \section{Attempt cost and the strengthened converse}
 Each normalized Bell resource of rank $D$ has capacity $\log_2D$ and costs its capacity times the edge length. We allow finite-round LOCC or separable instruments (SEP) with finitely many outcomes. Success yields $k$ exact GHZ bits or a state of conditional squared overlap $f$. Every attempt pays for all entangled links, even on failure. Only classical communication and local ancillas are free. Logs are base two. Deterministic protocols succeed with probability one.
@@ -244,7 +281,7 @@ Jensen and Vrana~\cite{jensenvrana} give a general framework for stochastic tran
 
 Su~\cite[Theorem~1]{su} considers a four-cycle with two rank-$p$ pairs per edge and three rank-$p$ GHZ outputs. For integer $p\ge2$ the exact one-shot SEP probability is $(p^4-1)/(p^5-1)$, with a strict gap from the closure of LOCC. In our rate convention $c_i=2\log_2 p$ and $R=3\log_2 p$ give common asymptotic exponent $\log_2 p$ per inventory. Each wire of rank $p^{2N}$ lies between the corresponding powers of two obtained by rounding its logarithm down and up. Deterministic rank reduction as in Section~\ref{sec:triangle} permits this comparison. The rate convention allows $o(N)$ slack in output length and does not determine the one-shot LOCC optimum.
 
-Nilsson~\cite[Section~5]{nilssonfidelity} gives the no-relay deterministic price and the unconditional fidelity bound $f\le\min(1,2^{B/\MST(S)-k})$ at budget $B$, achieved up to floor rounding by deterministic tree copies and padding. His six-site protocol~\cite{nilssonbell} is the input to the finite-metric transfer in Section~\ref{sec:status}.
+Nilsson~\cite[Section~5]{nilssonfidelity} gives the no-relay deterministic price and the unconditional fidelity bound $f\le\min(1,2^{B/\MST(S)-k})$ at budget $B$, achieved up to floor rounding by deterministic tree copies and padding. His six-site protocol~\cite[Section~2]{nilssonbell} supplies the exact outputs in both the Euclidean and finite-metric comparisons of Section~\ref{sec:status}.
 
 \paragraph{Verification record.}
 The archive preserves the thirteen modules and their recorded strict compilation and native replay logs from 24 December. Those logs use Lean 4.34.1 and Mathlib commit \texttt{d13f23b723b8a846827a245b89c10fc7d3f11612}. Their declared scopes are as follows.
@@ -267,16 +304,19 @@ The archive preserves the thirteen modules and their recorded strict compilation
 
 The module \texttt{TriangleComparison} was compiled with warnings treated as errors and replayed with \texttt{leanchecker} in Lean 4.34.1. It checks the scalar inversion in Section~\ref{sec:triangle}, the minimizing budget, the effective-rate criterion and the cyclic label counts. The scalar statements use an abstract linearly ordered ring, with rates doubled where needed to avoid division. The verification notes distinguish the checks for this version from the earlier logs.
 
-The operator inequality of Shekhar--Elkouss, Schmidt-rank monotonicity, monomial asymptotic rate, physical quantum protocol implementation and asymptotic limit scheduling, folded-interval construction and general Schmidt-number fidelity identification are written or external, not all directly formalized in Lean. The finite metric transfer uses LP duality and the cited prior network. The earlier manuscript's other geometry and numerical certificates have not been newly kernel-verified here.
+For Section~\ref{sec:status}, the supplementary Lean checks cover the six-site inventory, edge counts, arithmetic of the cited rates, squared distances and cost comparison. The protocol, its operational interpretation, the simulation of general link ranks, the limiting argument and the reduction of arbitrary trees to three paths rely on written proofs and cited results. The finite-metric argument uses linear programming duality.
 
+The Shekhar--Elkouss inequality, Schmidt-rank monotonicity, monomial asymptotic rate, physical implementation, asymptotic scheduling, folded intervals and general Schmidt-number fidelity identification also rely on written proofs or external results. The archive records partial verification. Extract \texttt{Sharing-Correction-and-Checks.zip} before opening \texttt{VERIFICATION.md} so that its relative links resolve inside \texttt{comparison/}.
+
+\clearpage
 \paragraph{Author contribution.}
 The author contributed to problem selection, critical interrogation of intermediate arguments, and the direction of solution strategies.
 
 \paragraph{AI assistance.}
-OpenAI ChatGPT assisted the earlier extension with mathematics, computation, formalization and drafting. The original manuscript records earlier assistance from Claude (Anthropic) and Gemini (Google). Gemini also assisted with critique and research direction for the 24 December extension. OpenAI Codex assisted the 26 December revision with source comparisons, drafting and verification. This manuscript is an unrefereed preprint.
+The 20 December manuscript credits Claude (Anthropic) and Gemini (Google) for assistance with derivations, checks, code and drafting, including Gemini's assistance with the proof of Theorem~5.21. For the 24 December extension, OpenAI ChatGPT assisted with mathematical development, formalization, computation and drafting. Gemini assisted with mathematical critique and research direction. OpenAI Codex assisted with source comparisons, drafting and verification for the 26 December revision. Codex also developed and checked the application of Nilsson's protocol to Figure~2, wrote the supplementary Lean checks and drafted the integrated correction. This manuscript is an unrefereed preprint.
 
-\clearpage
-\begin{thebibliography}{9}
+
+\begin{thebibliography}{99}
 \raggedright
 \bibitem{liu} Chuanyang Liu, \emph{The Price of Heralding in Three-Party GHZ Distillation}, \href{https://www.alphaxiv.org/abs/2612.heralding-ghz-distillation-coherent-labelsv2.pdf}{alphaXiv preprint, v2, 22 December 2026}. \href{https://www.alphaxiv.org/abs/2612.heralding-ghz-distillation-coherent-labels}{Version record}. Lemma 1 (25), Theorem 3 (50), Sections 6.3--6.4 (54), (58)--(59).
 \bibitem{pei} Yan Ru Pei, \emph{The GHZ distillation rate of the Bell triangle}, Zenodo, 23 November 2026, \href{https://zenodo.org/records/24489254/files/pei-2026-bell-triangle-ghz-distillation.pdf}{p.~2, Eq.~(5)}. \href{https://doi.org/10.5281/zenodo.24489254}{doi:10.5281/zenodo.24489254}.
@@ -284,8 +324,11 @@ OpenAI ChatGPT assisted the earlier extension with mathematics, computation, for
 \bibitem{vranachristandl} P. Vrana and M. Christandl, \emph{Entanglement distillation from Greenberger--Horne--Zeilinger shares}, Comm. Math. Phys. 352 (2017), 621--627, arXiv:\href{https://arxiv.org/abs/1603.03964}{1603.03964}.
 \bibitem{cvz} M. Christandl, P. Vrana and J. Zuiddam, \emph{Asymptotic tensor rank of graph tensors: beyond matrix multiplication}, Comput. Complexity 28 (2019), 57--111, arXiv:\href{https://arxiv.org/abs/1609.07476v1}{1609.07476v1}.
 \bibitem{jensenvrana} A. K. Jensen and P. Vrana, \emph{The asymptotic spectrum of LOCC transformations}, IEEE Trans. Inf. Theory 66(1) (2020), 155--166, DOI \href{https://doi.org/10.1109/TIT.2019.2927555}{10.1109/TIT.2019.2927555}, arXiv:\href{https://arxiv.org/abs/1807.05130}{1807.05130}.
-\bibitem{nilssonbell} W. Nilsson, \emph{When Bell pairs beat private bits}, \href{https://certxiv.org/pdf/certxiv:2612.00075v3.pdf}{certXiv:2612.00075v3}, December 2026. \href{https://certxiv.org/pdf/certxiv:2612.00075v1.pdf}{Version 1, 13 December 2026}.
+\bibitem{nilssonbell} W. Nilsson, \emph{When Bell pairs beat private bits}, \href{https://certxiv.org/pdf/certxiv:2612.00075v3.pdf}{certXiv:2612.00075v3}, 21 December 2026. Section 2, Proposition 5 and Theorem 19 (15). \href{https://certxiv.org/pdf/certxiv:2612.00075v1.pdf}{Version 1, 13 December 2026}.
 \bibitem{nilssonfidelity} W. Nilsson, \emph{Tree packings and GHZ fidelity with up to two helpers}, \href{https://certxiv.org/pdf/certxiv:2612.00082v2.pdf}{certXiv:2612.00082v2}, December 2026. See also Section~5 of \href{https://certxiv.org/pdf/certxiv:2612.00082v1.pdf}{version 1, 13 December 2026}.
 \bibitem{su} J. Su, \emph{Exact GHZ Distillation on a Bell-Pair Cycle and a Strict Separation from the Closure of LOCC}, \href{https://hexagonmath.org/pdf/2612.05473v1}{Hexagon 2612.05473v1}, 21 December 2026.
+\bibitem{orig} A. R. Motavalli, \href{https://github.com/alirezmota-zo/cost-of-sharing-a-bit/blob/840335e9747f5508b5067a70f88772763624bedc/cost_of_sharing_a_bit.pdf}{\emph{The cost of sharing a bit}}, 20 December 2026, Definitions 2.2 and 2.4, Proposition 5.7, Figure 2 and Question 8.1. See pp.~8, 16--18 and~42.
+\bibitem{rev} A. R. Motavalli, \href{https://github.com/alirezmota-zo/cost-of-sharing-a-bit/blob/840335e9747f5508b5067a70f88772763624bedc/Sharing-Revision.pdf}{\emph{The cost of sharing a bit}, correction and probability-sensitive extension}, 26 December 2026, Section 1.
+\bibitem{nielsen} M. A. Nielsen, Conditions for a class of entanglement transformations, \href{https://arxiv.org/pdf/quant-ph/9811053\#page=1}{Theorem 1 (2)}, \href{https://doi.org/10.1103/PhysRevLett.83.436}{\emph{Phys.\ Rev.\ Lett.} 83 (1999), 436--439}.
 \end{thebibliography}
 \end{document}

@@ -1,12 +1,12 @@
 cff-version: 1.2.0
-message: "Please cite the correction and probability-sensitive extension, revised 26 December 2026. Section 1 identifies the superseded statements in the original manuscript."
+message: "Please cite the integrated revision of 26 December 2026. Section 1 corrects the relay comparison and answers all three parts of the original Question 8.1."
 title: "The cost of sharing a bit: mean width, the Held–Karp bound and spanning trees — Correction and probability-sensitive extension"
 authors:
   - family-names: Motavalli
     given-names: Ali Reza
     affiliation: Independent researcher
     orcid: "https://orcid.org/0009-0002-7640-125X"
-version: "2026-12-26"
+version: "2026-12-26.2"
 license: CC-BY-4.0
 url: "https://github.com/alirezmota-zo/cost-of-sharing-a-bit"
 preferred-citation:
@@ -18,5 +18,5 @@ preferred-citation:
       affiliation: Independent researcher
       orcid: "https://orcid.org/0009-0002-7640-125X"
   year: 2026
-  version: "2026-12-26"
+  version: "2026-12-26.2"
   url: "https://github.com/alirezmota-zo/cost-of-sharing-a-bit/blob/main/Sharing-Revision.pdf"
