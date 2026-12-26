@@ -49,3 +49,7 @@ The author contributed to problem selection, critical interrogation of intermedi
 The 20 December manuscript credits Claude (Anthropic) and Gemini (Google) for assistance with derivations, checks, code and drafting, including Gemini’s assistance with the proof of Theorem 5.21. For the 24 December extension, OpenAI ChatGPT assisted with mathematical development, formalization, computation and drafting. Gemini assisted with mathematical critique and research direction. OpenAI Codex assisted with source comparisons, drafting and verification for the 26 December revision. Codex also developed and checked the application of Nilsson’s protocol to Figure 2, wrote the supplementary Lean checks and drafted the integrated correction.
 
 Copyright 2026 Ali Reza Motavalli. The manuscripts, source and accompanying verification material are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). External dependencies retain their own licenses.
+
+---
+
+[Voluntary gifts](https://alirezmota-zo.github.io/donate)
