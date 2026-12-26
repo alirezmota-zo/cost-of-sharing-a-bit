@@ -1,5 +1,5 @@
 {
-  "title": "The cost of sharing a bit: mean width, the Held–Karp bound and spanning trees",
+  "title": "The cost of sharing a bit: mean width, the Held–Karp bound and spanning trees — Correction and probability-sensitive extension",
   "upload_type": "publication",
   "publication_type": "preprint",
   "creators": [
@@ -9,7 +9,7 @@
       "orcid": "0009-0002-7640-125X"
     }
   ],
-  "description": "<p>Read the 24 December 2026 correction and probability-sensitive extension before the original 20 December manuscript, retained unchanged. The universal fractional-partition hypothesis FP is false (prior work by Nilsson), and its dependent quantum optimality claims are withdrawn. The extension proves exact asymptotic probability and conditional squared-fidelity exponents on weighted cycles and corresponding no-relay metric attempt costs; a transfer of the prior counterexample disproves the unrestricted metric Steiner equality but does not settle Euclidean Steiner equality. This is an unrefereed preprint. Author contributions and AI assistance are stated in the manuscript.</p>",
+  "description": "<p>This 26 December 2026 revision updates the 24 December correction. Read Section 1 before using the archived 20 December manuscript. Nilsson’s counterexample refutes the universal fractional-partition hypothesis FP. The dependent quantum optimality claims are withdrawn. The finite-metric transfer restricts relays to six sites and leaves the Euclidean case open.</p><p>The extension treats exact success and conditional squared-fidelity exponents on weighted cycles. For three recipients, these are the flat Bell-link laws of Chuanyang Liu, The Price of Heralding in Three-Party GHZ Distillation, alphaXiv v2, 22 December 2026, Theorem 3 and Sections 6.3–6.4. Yan Ru Pei’s equation (5) gives the equal-link triangle converse. The construction for longer cycles uses paths, coherent label copying and graph subrank. Metric attempt costs and expected delivery costs are distinguished. Section 6 records partial Lean verification and assistance. This is an unrefereed preprint.</p>",
   "keywords": [
     "asymptotic spectrum of tensors",
     "GHZ states",
@@ -22,5 +22,6 @@
     "spanning tree packing"
   ],
   "license": "cc-by-4.0",
-  "language": "eng"
+  "language": "eng",
+  "version": "2026-12-26"
 }

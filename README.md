@@ -2,31 +2,40 @@
 
 Ali Reza Motavalli · Independent researcher · [ORCID 0009-0002-7640-125X](https://orcid.org/0009-0002-7640-125X)
 
-**Current manuscript: read the 24 December 2026 [correction and probability-sensitive extension](Sharing-Revision.pdf) before the original paper.** The original 20 December manuscript and its supplement are retained byte-for-byte as archival evidence, not silently replaced.
+*For Zohre*
 
-## Important correction
+**Start with the [correction and probability-sensitive extension](Sharing-Revision.pdf).** This revision of 26 December 2026 updates the 24 December correction. Section 1 states which claims in the original manuscript of 20 December it supersedes.
 
-The universal fractional-partition hypothesis FP in the original is false. Nilsson's prior Bell-network counterexample invalidates the conclusions about quantum optimality resting on FP; Section 1 of the extension identifies the statements superseded. The original classical secret-key results are not thereby invalidated. The extension transfers the prior counterexample to show that deterministic quantum sharing with relays can cost strictly less than a Steiner tree in a genuine finite metric. This does **not** disprove Euclidean Steiner equality for three recipients or four coplanar recipients.
+## Correction to the original paper
 
-## New results
+The universal fractional-partition hypothesis FP is false. [Willy Nilsson, Theorem 19 and equation (15)](https://certxiv.org/pdf/certxiv:2612.00075v3.pdf) gives a network with three recipients and three helpers yielding four exact GHZ bits while the corresponding classical key capacity is 15/4. The quantum optimality claims that depended on FP are withdrawn. This correction leaves the classical key calculations unaffected. The no-relay deterministic price in original Theorem 5.3(c) is the zero-helper case of [Nilsson, Section 5](https://certxiv.org/pdf/certxiv:2612.00082v1.pdf).
 
-The extension proves the optimal asymptotic success exponent for a fixed weighted cycle with all sites recipients: for capacities $c_i$ and output rate $R$, it is $[∑_i(R-c_i)_+-R]_+$ if $R$ does not exceed the sum of the two smallest capacities, and infinity otherwise. The effective rate $(R-γ)_+$ also gives the probability-fidelity exponent for conditional squared fidelity decaying at rate $γ$. The asymptotic exponent agrees for LOCC and separable instruments, without claiming one-shot probability equality. The result yields exact no-relay attempt prices for metric triples and metrics admitting shortest-edge Hamiltonian cycles. Expected eventual delivery cost is distinguished from conditional attempt cost.
+The finite-metric argument in Proposition 1.1 uses Nilsson’s network and restricts relays to its six sites. It gives a strict gap from the Steiner price. The Euclidean question remains separate.
 
-## Files and verification
+## What the cycle law covers
 
-- [Current correction and extension (9 pages)](Sharing-Revision.pdf) and [LaTeX source](Sharing-Revision.tex).
-- [Reproducibility archive](Sharing-Correction-and-Checks.zip), including 13 independently compiled and native-replayed Lean modules, scope, exact sources and logs.
-- [Original manuscript (49 pages)](cost_of_sharing_a_bit.pdf) and [original supplement (81 pages)](cost_of_sharing_a_bit_supplementary.pdf), retained unchanged.
-- [SHA-256 manifest](SHA256SUMS).
+For a fixed cycle of recipients with Bell capacities $c_i$, the optimal asymptotic exponent for exact success at rate $R$ is
+$[\sum_i (R-c_i)_+-R]_+$ up to the sum of the two smallest capacities. Beyond that cut exact success is impossible. A conditional squared-fidelity exponent allowance $\gamma$ replaces $R$ by $(R-\gamma)_+$. These limiting exponents agree for LOCC and separable instruments. Finite success probabilities can differ.
 
-The revised proof uses existing external quantum inequalities and monomial asymptotic subrank theorems, and written quantum implementation, asymptotic scheduling and finite metric reduction. Section 6 explicitly distinguishes these from the checked Lean results. The final corresponding source of the original manuscript has not been recovered; we do not claim the older shorter source is its exact source. The earlier manuscript has not been wholly re-audited.
+- For three sites both tradeoffs coincide with the flat Bell-link case of [Chuanyang Liu, alphaXiv v2, 22 December 2026](https://www.alphaxiv.org/abs/2612.heralding-ghz-distillation-coherent-labelsv2.pdf). Section 4.1 derives the equivalence from Theorem 3 and Sections 6.3–6.4, including the target rounding and success conventions. The metric triple price in Corollary 5.1 optimizes that boundary.
+- [Yan Ru Pei, equation (5)](https://doi.org/10.5281/zenodo.24489254) gives the equal-link triangle converse. Theorem 2.1 aggregates the [Shekhar–Elkouss branch estimate](https://arxiv.org/abs/2611.37558v1) over successful outcomes for general recipient-bearing partitions.
+- For cycles of length at least four, Section 3 combines spanning paths, coherent copying of edge labels within path blocks and a graph tensor subrank theorem. Section 5 gives an attempt price for a metric with a Hamiltonian cycle of shortest edges. It treats expected expenditure for eventual delivery separately.
 
-The former Zenodo deposit was voluntarily withdrawn; GitHub is the current distribution source. This work is an unrefereed preprint.
+## Manuscripts and verification
 
-## Author contribution and AI assistance
+- [Current correction, 10 pages](Sharing-Revision.pdf) and [LaTeX source](Sharing-Revision.tex)
+- [Companion archive](Sharing-Correction-and-Checks.zip) with sources, logs, finite checks and verification notes
+- [Original paper, 49 pages](cost_of_sharing_a_bit.pdf) and [original supplement, 81 pages](cost_of_sharing_a_bit_supplementary.pdf), preserved byte-for-byte
+- [SHA-256 checksums](SHA256SUMS)
 
-The author contributed to problem selection, critical interrogation of intermediate arguments and direction of solution strategies. The original manuscript acknowledges Claude (Anthropic) and Gemini (Google). OpenAI ChatGPT assisted the extension with mathematical development, formalization, computation and drafting; Google Gemini assisted mathematical critique and refinement of the research direction.
+The additional Lean module verifies the scalar comparison in Section 4.1 and the cyclic label counts. It passed strict compilation and kernel replay in Lean 4.34.1. The archive also preserves the 13 earlier Mathlib modules with their original logs. Those modules were checksum-verified for this revision. The full quantum protocols, limiting arguments, external theorems and metric reduction still rely on written proofs. Section 6 details the scope.
 
-## Licence
+The typesetting source for the final 20 December manuscript has not been recovered. That manuscript has not undergone a complete re-audit. The previous Zenodo deposit was withdrawn. This is an unrefereed preprint.
 
-Copyright 2026 Ali Reza Motavalli. Original papers and new correction, source and companion verification material are licensed CC BY 4.0; external dependencies retain their own licenses.
+## Authorship and assistance
+
+The author contributed to problem selection, critical interrogation of intermediate arguments, and the direction of solution strategies.
+
+The original manuscript acknowledges Claude (Anthropic) and Gemini (Google). OpenAI ChatGPT assisted the 24 December extension with mathematics, computation, formalization and drafting. Gemini assisted that edition with critique and research direction. OpenAI Codex assisted the 26 December revision with source comparisons, drafting and verification.
+
+Copyright 2026 Ali Reza Motavalli. The manuscripts, source and accompanying verification material are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). External dependencies retain their own licenses.
